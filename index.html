@@ -1,0 +1,1488 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <meta name="description" content="Marketplace local de Mendoza: compra, vende y encontrá servicios cerca." />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
+<title>Compras EN Mendoza</title>
+  <link rel="stylesheet" href="styles.fixed.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="brand">
+      <div class="brandMark">
+        <img src="logo.png" alt="Compras EN Mendoza" class="brandLogo">
+      </div>
+      <div class="brandText">
+        <div class="brandName">Compras EN Mendoza</div>
+        <div class="brandTag">Clasificados • Compras • Delivery</div>
+      </div>
+    </div>
+
+    <button class="btn btnPrimary" id="publishBtn" type="button">Publicar</button>
+
+    <button class="iconBtn" id="menuBtn" aria-label="Abrir menú" type="button">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <main class="wrap">
+
+    <!-- VIEW: HOME -->
+    <div id="view-home" class="view active">
+      <!-- SEARCH CARD -->
+      <section class="searchCard">
+        <form class="searchForm" id="searchForm" role="search">
+          <div class="searchField">
+            <svg viewBox="0 0 24 24" class="icon subtle" aria-hidden="true">
+              <path d="M10 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm11 3-6-6"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+
+            <select id="searchCategory" class="searchSelect" aria-label="Categoría">
+              <option value="Todas">Todas</option>
+            </select>
+
+            <div class="searchDivider" aria-hidden="true"></div>
+
+            <input id="q" class="searchInput" type="search" placeholder="Buscar productos, servicios, vehículos..." />
+          </div>
+
+          <button class="btn btnGhost" type="button" id="filterBtn">Filtros</button>
+          <button class="btn btnPrimary" type="submit">Buscar</button>
+        </form>
+
+        <div class="quickRow" id="quickRow">
+          <!-- chips rápidos con JS -->
+        </div>
+      </section>
+
+      <!-- CATEGORÍAS -->
+      <section class="section">
+        <div class="sectionHead">
+          <h2>Explorá por categoría</h2>
+          <a class="link" href="#/" id="viewAllCategories">Ver todas</a>
+        </div>
+
+        <div class="chips" id="categoryChips"></div>
+      </section>
+
+      <!-- NUEVOS HOY -->
+      <section class="section">
+        <div class="sectionHead">
+          <h2>Nuevos hoy</h2>
+          <div class="sectionRight">
+            <span class="resultCount" id="resultCount" aria-live="polite"></span>
+            <a class="link" href="#/" id="openOrder">Ordenar</a>
+          </div>
+        </div>
+
+        <div class="grid" id="latestGrid"></div>
+        <div class="emptyState" id="homeEmpty" hidden>
+          <div class="emptyTitle">No encontramos resultados</div>
+          <div class="muted">Probá con otra categoría o ajustá los filtros.</div>
+          <div class="emptyActions">
+            <button class="btn btnGhost" id="emptyTryCategory" type="button">Probá otra categoría</button>
+            <button class="btn btnPrimary" id="emptyClearFilters" type="button">Limpiar filtros</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PUBLICIDAD -->
+      <section class="adBlock" id="adBlock">
+        <div class="adTop">
+          <span class="adLabel">Espacio publicitario</span>
+          <span class="adHint">320×100 / Responsive</span>
+        </div>
+        <div class="adBody">
+          <a class="adLink" id="adLink" href="#" target="_blank" rel="noopener">
+            <img class="adImg" id="adImg" alt="Publicidad" hidden>
+            <div class="adMock" id="adFallback">Tu banner acá</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- RECOMENDADOS -->
+      <section class="section">
+        <div class="sectionHead">
+          <h2>Recomendados</h2>
+          <a class="link" href="#/" id="moreFeatured">Más</a>
+        </div>
+
+        <div class="rail" id="featuredRail"></div>
+      </section>
+
+      <!-- SEGURIDAD -->
+      <section class="callout">
+        <div class="calloutIcon">🛡️</div>
+        <div class="calloutText">
+          <strong>Consejo de seguridad:</strong> evitá pagos por adelantado sin verificar. Si algo suena raro, frená y consultá.
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footerLinks">
+          <a href="#/publicar">Publicar</a>
+          <a href="#/cuenta">Mi cuenta</a>
+          <a href="#/favoritos">Favoritos</a>
+          <a href="#/seguridad">Seguridad</a>
+          <a href="#/terminos">Términos</a>
+          <a href="#/privacidad">Privacidad</a>
+          <a href="#/contacto">Contacto</a>
+          <a href="#/admin" id="adminFooterLink" hidden>Admin</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <div class="footerCopy">© <span id="year"></span> Compras EN Mendoza</div>
+      </footer>
+    </div>
+
+    <!-- VIEW: PUBLICAR -->
+    <div id="view-publicar" class="view">
+      <div class="viewHead">
+        <h2>Publicar anuncio</h2>
+        <a class="link backLink" href="#/">Volver</a>
+      </div>
+
+      <section class="formCard">
+        <p class="muted">Completá el formulario y publicá tu anuncio.</p>
+
+        <form id="publishForm" class="form">
+          <input type="hidden" id="pubId">
+          <label class="field">
+            <span>Título</span>
+            <input id="pubTitle" type="text" placeholder="Ej: Bicicleta rodado 29 — impecable" required>
+          </label>
+
+          <div class="formGrid">
+            <label class="field">
+              <span id="pubPriceLabel">Precio</span>
+              <input id="pubPrice" type="number" min="0" step="1" placeholder="Ej: 180000">
+            </label>
+
+            <label class="field">
+              <span>Categoría</span>
+              <select id="pubCategory" required>
+                <option value="" disabled selected>Elegí una</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="formGrid" id="pubCondDeliveryRow">
+            <label class="field">
+              <span>Condición</span>
+              <select id="pubCondition">
+                <option value="">A coordinar</option>
+                <option value="nuevo">Nuevo</option>
+                <option value="usado">Usado</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Entrega / Envío</span>
+              <select id="pubDelivery">
+                <option value="">A coordinar</option>
+                <option value="retiro">Retiro en persona</option>
+                <option value="envio">Envío a domicilio</option>
+                <option value="punto">Punto de encuentro</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="formGrid" id="pubBrandModelRow">
+            <label class="field">
+              <span>Marca (opcional)</span>
+              <input id="pubBrand" type="text" placeholder="Ej: Apple, Honda, Samsung">
+            </label>
+
+            <label class="field">
+              <span>Modelo (opcional)</span>
+              <input id="pubModel" type="text" placeholder="Ej: iPhone 12 Pro, XR250">
+            </label>
+          
+</div>
+
+          <div id="pubServiceBlock" hidden>
+            <div class="muted" style="margin-top:6px;"><strong>Datos del servicio</strong></div>
+
+            <div class="formGrid">
+              <label class="field">
+                <span>Tipo de servicio</span>
+                <select id="svcType">
+                  <option value="">A coordinar</option>
+                  <option>Plomería</option>
+                  <option>Electricidad</option>
+                  <option>Limpieza</option>
+                  <option>Clases</option>
+                  <option>Diseño</option>
+                  <option>Fletes</option>
+                  <option>Pintura</option>
+                  <option>Carpintería</option>
+                  <option>Jardinería</option>
+                  <option>Servicio técnico</option>
+                  <option>Otros</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Modalidad</span>
+                <select id="svcMode">
+                  <option value="">A coordinar</option>
+                  <option value="a_domicilio">A domicilio</option>
+                  <option value="en_local">En local</option>
+                  <option value="online">Online</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Zona de cobertura</span>
+              <input id="svcCoverage" type="text" placeholder="Ej: Godoy Cruz y alrededores, Gran Mendoza">
+            </label>
+
+            <div class="formGrid">
+              <label class="field">
+                <span>Disponibilidad</span>
+                <select id="svcAvailability">
+                  <option value="">A coordinar</option>
+                  <option value="lun_vie">Lun–Vie</option>
+                  <option value="finde">Fines de semana</option>
+                  <option value="24hs">24 hs</option>
+                  <option value="coordinar">Coordinar</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Presupuesto</span>
+                <select id="svcPriceMode">
+                  <option value="a_convenir">A convenir</option>
+                  <option value="desde">Desde $...</option>
+                  <option value="por_hora">Por hora</option>
+                  <option value="por_trabajo">Por trabajo</option>
+                </select>
+                <small class="muted">Si elegís “Desde / Por hora / Por trabajo”, usá el campo de <strong>Precio</strong> de arriba para el monto.</small>
+              </label>
+            </div>
+
+            <div class="formGrid">
+              <label class="field">
+                <span>Tiempo estimado (opcional)</span>
+                <input id="svcEta" type="text" placeholder="Ej: 1–2 hs, En el día">
+              </label>
+
+              <label class="field">
+                <span>Garantía</span>
+                <select id="svcWarranty">
+                  <option value="">A coordinar</option>
+                  <option value="si">Sí</option>
+                  <option value="no">No</option>
+                  <option value="depende">Depende</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="formGrid">
+              <label class="field">
+                <span>Experiencia (años)</span>
+                <select id="svcExperience">
+                  <option value="">A coordinar</option>
+                  <option value="0-1">0–1</option>
+                  <option value="2-5">2–5</option>
+                  <option value="5+">5+</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Incluye / no incluye (opcional)</span>
+                <input id="svcIncludes" type="text" placeholder="Ej: Incluye materiales / No incluye repuestos">
+              </label>
+            </div>
+          </div>
+
+          <div id="pubJobBlock" hidden>
+            <div class="muted" style="margin-top:6px;"><strong>Datos del empleo</strong></div>
+
+            
+            <div class="formGrid">
+              <label class="field">
+                <span>Publicación</span>
+                <select id="jobSide">
+                  <option value="employer" selected>🏢 Ofrezco empleo</option>
+                  <option value="seeker">👤 Busco empleo</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Clasificación</span>
+                <select id="jobClass">
+                  <option value="">A coordinar</option>
+                  <option value="albanil">Albañil / Construcción</option>
+                  <option value="jardinero">Jardinero</option>
+                  <option value="programador">Programador / Desarrollo</option>
+                  <option value="disenador_grafico">Diseño gráfico</option>
+                  <option value="community_manager">Community manager / Marketing</option>
+                  <option value="administracion">Administración / Oficina</option>
+                  <option value="ventas">Ventas / Atención al cliente</option>
+                  <option value="repartidor">Repartidor / Delivery</option>
+                  <option value="chofer">Chofer</option>
+                  <option value="cocinero">Cocinero</option>
+                  <option value="mozo">Mozo / Camarero</option>
+                  <option value="limpieza">Limpieza</option>
+                  <option value="cuidado_ninos">Cuidado de niños</option>
+                  <option value="cuidado_adultos">Cuidado de adultos</option>
+                  <option value="mecanico">Mecánico / Taller</option>
+                  <option value="electricista">Electricista</option>
+                  <option value="plomero">Plomero</option>
+                  <option value="gasista">Gasista</option>
+                  <option value="pintor">Pintor</option>
+                  <option value="carpintero">Carpintero</option>
+                  <option value="herrero">Herrero</option>
+                  <option value="tecnico_reparaciones">Técnico / Reparaciones</option>
+                  <option value="it_soporte">Soporte IT</option>
+                  <option value="contabilidad">Contabilidad</option>
+                  <option value="docencia">Docencia</option>
+                  <option value="salud">Salud</option>
+                  <option value="seguridad">Seguridad</option>
+                  <option value="logistica">Logística / Depósito</option>
+                  <option value="operario">Operario / Producción</option>
+                  <option value="estetica">Estética / Peluquería</option>
+                  <option value="otros">Otros</option>
+                </select>
+              </label>
+
+              <label class="field" id="jobClassOtherWrap" hidden>
+                <span>Otra (especificar)</span>
+                <input id="jobClassOther" type="text" placeholder="Ej: Arquitecto, Técnico en refrigeración...">
+              </label>
+
+              <label class="field">
+                <span>Puesto (opcional)</span>
+                <input id="jobRole" type="text" placeholder="Ej: Mozo, Repartidor, Albañil">
+              </label>
+            </div>
+
+            <div id="jobEmployerFields">
+              <div class="formGrid">
+                <label class="field">
+                  <span>Empresa (opcional)</span>
+                  <input id="jobCompany" type="text" placeholder="Ej: Restaurante, Taller, Comercio">
+                </label>
+
+                <label class="field">
+                  <span>Postulación</span>
+                  <select id="jobApplyVia">
+                    <option value="">A coordinar</option>
+                    <option value="whatsapp">WhatsApp</option>
+                    <option value="llamada">Llamada</option>
+                    <option value="link">Link externo</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="field" id="jobApplyUrlWrap" hidden>
+                <span>Link para postularse</span>
+                <input id="jobApplyUrl" type="url" placeholder="https://...">
+              </label>
+
+              <label class="field">
+                <span>Requisitos (opcional)</span>
+                <input id="jobRequirements" type="text" placeholder="Ej: Experiencia previa, carnet de conducir, etc.">
+              </label>
+            </div>
+
+            <div id="jobSeekerFields" hidden>
+              <label class="field">
+                <span>CV / Portfolio (opcional)</span>
+                <input id="jobCvUrl" type="url" placeholder="https://...">
+              </label>
+            </div>
+<div class="formGrid">
+              <label class="field">
+                <span>Tipo</span>
+                <select id="jobType">
+                  <option value="">A coordinar</option>
+                  <option value="full_time">Full-time</option>
+                  <option value="part_time">Part-time</option>
+                  <option value="temporal">Temporal</option>
+                  <option value="freelance">Freelance</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Modalidad</span>
+                <select id="jobMode">
+                  <option value="">A coordinar</option>
+                  <option value="presencial">Presencial</option>
+                  <option value="remoto">Remoto</option>
+                  <option value="hibrido">Híbrido</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="formGrid">
+              <label class="field">
+                <span>Disponibilidad</span>
+                <select id="jobAvailability">
+                  <option value="">A coordinar</option>
+                  <option value="lun_vie">Lun–Vie</option>
+                  <option value="finde">Fines de semana</option>
+                  <option value="rotativos">Turnos rotativos</option>
+                  <option value="coordinar">Coordinar</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Experiencia</span>
+                <select id="jobExperience">
+                  <option value="">A coordinar</option>
+                  <option value="0-1">0–1</option>
+                  <option value="2-5">2–5</option>
+                  <option value="5+">5+</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Salario</span>
+              <select id="jobSalaryMode">
+                <option value="a_convenir">A convenir</option>
+                <option value="mensual">Mensual</option>
+                <option value="por_hora">Por hora</option>
+              </select>
+              <small class="muted">Si elegís “Mensual / Por hora”, usá el campo de <strong>Salario</strong> de arriba para el monto.</small>
+            </label>
+          </div>
+
+          <div id="pubRealEstateBlock" hidden>
+            <div class="muted" style="margin-top:6px;"><strong>Datos del inmueble</strong></div>
+
+            <div class="formGrid">
+              <label class="field">
+                <span>Tipo de propiedad</span>
+                <select id="reType">
+                  <option value="">A coordinar</option>
+                  <option value="depto">Departamento</option>
+                  <option value="casa">Casa</option>
+                  <option value="ph">PH</option>
+                  <option value="duplex">Dúplex</option>
+                  <option value="local">Local</option>
+                  <option value="oficina">Oficina</option>
+                  <option value="terreno">Terreno</option>
+                  <option value="galpon">Galpón</option>
+                  <option value="finca">Finca</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Operación</span>
+                <select id="reOperation">
+                  <option value="">A coordinar</option>
+                  <option value="venta">Venta</option>
+                  <option value="alquiler">Alquiler</option>
+                  <option value="temporario">Temporario</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="formGrid">
+              <label class="field">
+                <span>Ambientes</span>
+                <input id="reRooms" type="number" min="0" step="1" placeholder="Ej: 2">
+              </label>
+
+              <label class="field">
+                <span>Dormitorios</span>
+                <input id="reBedrooms" type="number" min="0" step="1" placeholder="Ej: 1">
+              </label>
+            </div>
+
+            <div class="formGrid">
+              <label class="field">
+                <span>Baños</span>
+                <input id="reBathrooms" type="number" min="0" step="1" placeholder="Ej: 1">
+              </label>
+
+              <label class="field">
+                <span>Cochera</span>
+                <select id="reGarage">
+                  <option value="">A coordinar</option>
+                  <option value="si">Sí</option>
+                  <option value="no">No</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="formGrid">
+              <label class="field">
+                <span>m² cubiertos (opcional)</span>
+                <input id="reCoveredM2" type="number" min="0" step="1" placeholder="Ej: 60">
+              </label>
+
+              <label class="field">
+                <span>m² totales (opcional)</span>
+                <input id="reTotalM2" type="number" min="0" step="1" placeholder="Ej: 80">
+              </label>
+            </div>
+
+            <div class="formGrid">
+              <label class="field">
+                <span>Amueblado</span>
+                <select id="reFurnished">
+                  <option value="">A coordinar</option>
+                  <option value="si">Sí</option>
+                  <option value="no">No</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Expensas (opcional)</span>
+                <input id="reExpenses" type="number" min="0" step="1" placeholder="Ej: 25000">
+              </label>
+            </div>
+
+            <div class="formGrid">
+              <label class="field">
+                <span>Apto crédito</span>
+                <select id="reCredit">
+                  <option value="">A coordinar</option>
+                  <option value="si">Sí</option>
+                  <option value="no">No</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Antigüedad (años, opcional)</span>
+                <input id="reAgeYears" type="number" min="0" step="1" placeholder="Ej: 10">
+              </label>
+            </div>
+          </div>
+
+          <div id="pubPetsBlock" hidden>
+            <div class="muted" style="margin-top:6px;"><strong>Datos de la mascota</strong></div>
+
+            <div class="formGrid">
+              <label class="field">
+                <span>Tipo</span>
+                <select id="petSpecies">
+                  <option value="">A coordinar</option>
+                  <option value="perro">Perro</option>
+                  <option value="gato">Gato</option>
+                  <option value="ave">Ave</option>
+                  <option value="conejo">Conejo</option>
+                  <option value="roedor">Roedor</option>
+                  <option value="pez">Pez</option>
+                  <option value="reptil">Reptil</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Publicación</span>
+                <select id="petDealMode">
+                  <option value="adopcion">Adopción (Gratis)</option>
+                  <option value="venta">Venta</option>
+                  <option value="a_convenir">A convenir</option>
+                </select>
+                <small class="muted">Si elegís “Venta”, usá el campo de <strong>Precio</strong> de arriba para el monto.</small>
+              </label>
+            </div>
+
+            <div class="formGrid">
+              <label class="field">
+                <span>Raza (opcional)</span>
+                <input id="petBreed" type="text" placeholder="Ej: Mestizo, Caniche, Siamés">
+              </label>
+
+              <label class="field">
+                <span>Edad (opcional)</span>
+                <input id="petAge" type="text" placeholder="Ej: 3 meses, 2 años">
+              </label>
+            </div>
+
+            <div class="formGrid">
+              <label class="field">
+                <span>Sexo</span>
+                <select id="petSex">
+                  <option value="">A coordinar</option>
+                  <option value="macho">Macho</option>
+                  <option value="hembra">Hembra</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Tamaño</span>
+                <select id="petSize">
+                  <option value="">A coordinar</option>
+                  <option value="chico">Chico</option>
+                  <option value="mediano">Mediano</option>
+                  <option value="grande">Grande</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="formGrid">
+              <label class="field">
+                <span>Vacunado</span>
+                <select id="petVaccinated">
+                  <option value="">A coordinar</option>
+                  <option value="si">Sí</option>
+                  <option value="no">No</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Castrado</span>
+                <select id="petNeutered">
+                  <option value="">A coordinar</option>
+                  <option value="si">Sí</option>
+                  <option value="no">No</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="formGrid">
+              <label class="field">
+                <span>Desparasitado</span>
+                <select id="petDewormed">
+                  <option value="">A coordinar</option>
+                  <option value="si">Sí</option>
+                  <option value="no">No</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Color (opcional)</span>
+                <input id="petColor" type="text" placeholder="Ej: Negro, Atigrado, Blanco">
+              </label>
+            </div>
+          </div>
+
+          <div id="pubRegionalBlock" hidden>
+            <div class="muted" style="margin-top:6px;"><strong>Datos regionales</strong></div>
+
+            <div class="formGrid">
+              <label class="field">
+                <span>Tipo de producto</span>
+                <select id="regType">
+                  <option value="">A coordinar</option>
+                  <option value="vino">Vino</option>
+                  <option value="aceite">Aceite de oliva</option>
+                  <option value="dulces">Dulces / mermeladas</option>
+                  <option value="conservas">Conservas</option>
+                  <option value="frutos_secos">Frutos secos</option>
+                  <option value="quesos_embutidos">Quesos / embutidos</option>
+                  <option value="cerveza">Cerveza artesanal</option>
+                  <option value="artesanias">Artesanías</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Origen / zona</span>
+                <select id="regOrigin">
+                  <option value="">A coordinar</option>
+                  <option value="gran_mendoza">Gran Mendoza</option>
+                  <option value="valle_uco">Valle de Uco</option>
+                  <option value="zona_este">Zona Este</option>
+                  <option value="zona_sur">Zona Sur</option>
+                  <option value="lavalle">Lavalle</option>
+                  <option value="alta_montana">Alta montaña</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="formGrid">
+              <label class="field">
+                <span>Presentación</span>
+                <input id="regPresentation" type="text" placeholder="Ej: 750 ml, 1 kg, x12">
+              </label>
+
+              <label class="field">
+                <span>Elaboración</span>
+                <select id="regProcess">
+                  <option value="">A coordinar</option>
+                  <option value="artesanal">Artesanal</option>
+                  <option value="casero">Casero</option>
+                  <option value="industrial">Industrial</option>
+                  <option value="organico">Orgánico</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="formGrid">
+              <label class="field">
+                <span>Conservación</span>
+                <select id="regStorage">
+                  <option value="">A coordinar</option>
+                  <option value="sin_frio">No requiere frío</option>
+                  <option value="requiere_frio">Requiere frío</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Vencimiento (opcional)</span>
+                <input id="regExpiry" type="date">
+              </label>
+            </div>
+          </div>
+
+          <div class="formGrid">
+            <label class="field">
+              <span>Departamento</span>
+              <select id="pubDept">
+                <option value="">Elegí un departamento</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Localidad</span>
+              <input id="pubLocality" type="text" placeholder="Ej: Dorrego">
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Zona / Dirección (opcional)</span>
+            <input id="pubZone" type="text" placeholder="Ej: Cerca del centro, barrio, referencia...">
+          </label>
+
+          <label class="field inline" id="pubConsultRow">
+            <input id="pubConsult" type="checkbox">
+            <span>Precio a consultar</span>
+          </label>
+
+          <label class="field">
+            <span>Descripción</span>
+            <textarea id="pubDesc" rows="5" placeholder="Contá lo más importante: estado, medidas, zona, entrega, etc."></textarea>
+          </label>
+
+          <label class="field">
+            <span>Foto 1 (URL) — opcional</span>
+            <input id="pubImg" type="url" placeholder="https://...">
+          </label>
+
+          <label class="field">
+            <span>Foto 2 (URL) — opcional</span>
+            <input id="pubImg2" type="url" placeholder="https://...">
+          </label>
+
+          <label class="field">
+            <span>Foto 3 (URL) — opcional</span>
+            <input id="pubImg3" type="url" placeholder="https://...">
+          </label>
+
+          <label class="field">
+            <span>Fotos (subir desde tu celu/PC) — opcional</span>
+            <input id="pubFiles" type="file" accept="image/*" multiple>
+            <small class="muted">Hasta 3 fotos. Si subís archivos, se priorizan sobre las URLs.</small>
+            <div class="thumbRow" id="pubFilePreview" hidden></div>
+          </label>
+
+          <div class="modalActions">
+            <button class="btn btnGhost" type="reset" id="pubReset">Limpiar</button>
+            <button class="btn btnPrimary" type="submit">Publicar</button>
+          </div>
+
+          <div class="msg" id="publishMsg" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </div>
+
+    <!-- VIEW: FAVORITOS -->
+    <div id="view-favoritos" class="view">
+      <div class="viewHead">
+        <h2>Favoritos</h2>
+        <a class="link backLink" href="#/">Volver</a>
+      </div>
+      <div class="muted">Tus guardados aparecen acá.</div>
+      <div class="grid" id="favoritesGrid"></div>
+      <div class="emptyState" id="favoritesEmpty" hidden>
+        <div class="emptyTitle">Todavía no guardaste nada</div>
+        <div class="muted">Tocá “♡ Guardar” en una publicación para verla acá.</div>
+        <div class="emptyActions">
+          <a class="btn btnPrimary" href="#/">Explorar anuncios</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW: MIS PUBLICACIONES -->
+    <div id="view-mis" class="view">
+      <div class="viewHead">
+        <h2>Mis publicaciones</h2>
+        <a class="link backLink" href="#/">Volver</a>
+      </div>
+      <div class="grid" id="myGrid"></div>
+      <div class="emptyState" id="myEmpty" hidden>
+        No tenés publicaciones todavía. Probá con “Publicar” arriba.
+      </div>
+    </div>
+
+
+    <!-- VIEW: NOTIFICACIONES -->
+    <div id="view-notificaciones" class="view">
+      <div class="viewHead">
+        <h2>Notificaciones</h2>
+        <a class="link backLink" href="#/">Volver</a>
+      </div>
+
+      <section class="formCard">
+        <div class="adminTabs" style="gap:10px;">
+          <button class="btn btnGhost" id="notifMarkAllReadBtn" type="button">✓ Marcar todo leído</button>
+          <button class="btn btnGhost" id="notifClearBtn" type="button">🗑️ Borrar</button>
+          <div style="flex:1"></div>
+          <button class="btn btnGhost" id="notifRefreshBtn" type="button">↻ Actualizar</button>
+        </div>
+
+        <div class="adminList" id="notifList"></div>
+        <div class="emptyState" id="notifEmpty" hidden>
+          No tenés notificaciones todavía.
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW: CUENTA -->
+    <div id="view-cuenta" class="view">
+      <div class="viewHead">
+        <h2>Mi cuenta</h2>
+        <a class="link backLink" href="#/">Volver</a>
+      </div>
+
+      <section class="formCard">
+        <p class="muted">Podés iniciar sesión con Google para sincronizar tus datos entre dispositivos.</p>
+
+        <div class="accountQuickGrid" id="accountQuickGrid" aria-label="Accesos rápidos">
+          <a class="accountQuick" href="#/mis-publicaciones">
+            <span>🧾 Mis publicaciones</span>
+            <span class="accountCount" id="accMyCount">0</span>
+          </a>
+          <a class="accountQuick" href="#/favoritos">
+            <span>♡ Favoritos</span>
+            <span class="accountCount" id="accFavCount">0</span>
+          </a>
+          <a class="accountQuick" href="#/notificaciones">
+            <span>🔔 Notificaciones</span>
+            <span class="accountCount" id="accNotifCount">0</span>
+          </a>
+          <a class="accountQuick" href="#/publicar">
+            <span>➕ Publicar</span>
+            <span class="accountCount">→</span>
+          </a>
+          <a class="accountQuick" href="#/admin" id="accAdminLink" hidden>
+            <span>🛠️ Admin</span>
+            <span class="accountCount">→</span>
+          </a>
+        </div>
+
+        <div class="authBox" id="authBox">
+          <div class="authRow">
+            <div>
+              <div class="authTitle">Sesión</div>
+              <div class="muted" id="authStatus">Modo local</div>
+            </div>
+            <div class="authBtns">
+              <button class="btn btnPrimary" id="googleLoginBtn" type="button">Iniciar con Google</button>
+              <button class="btn btnGhost" id="prefillFromGoogleBtn" type="button" hidden>Usar datos de Google</button>
+              <button class="btn btnGhost" id="copyUidBtn" type="button" hidden>Copiar UID</button>
+            </div>
+          </div>
+
+          <div class="muted" id="authDetails" hidden></div>
+
+          <div class="msg" id="authMsg" role="status" aria-live="polite"></div>
+        </div>
+
+         <!-- PWA: instalación y diagnóstico -->
+        <div class="authBox" id="pwaBox">
+          <div class="authRow">
+            <div>
+              <div class="authTitle">App (PWA)</div>
+              <div class="muted" id="pwaStatusText">Comprobando…</div>
+            </div>
+            <div class="authBtns">
+              <button class="btn btnPrimary" id="pwaInstallBtn" type="button" hidden>📲 Instalar app</button>
+              <button class="btn btnGhost" id="pwaDiagBtn" type="button">🔧 Diagnóstico</button>
+            </div>
+          </div>
+          <div class="muted" id="pwaDiag" hidden style="margin-top:10px; line-height:1.35;"></div>
+        </div>
+
+<form id="loginForm" class="form">
+          <div class="accountAvatarRow">
+            <div class="avatarWrap">
+              <img id="accAvatar" class="avatar" alt="Foto de perfil" hidden>
+              <div id="accAvatarFallback" class="avatarFallback">👤</div>
+            </div>
+            <div class="muted">Tu perfil se usa en tus publicaciones (nombre/ contacto). La foto es opcional.</div>
+          </div>
+
+          <label class="field">
+            <span>Tu nombre</span>
+            <input id="userName" type="text" placeholder="Ej: Nacho" required>
+          </label>
+
+          <label class="field">
+            <span>Email o teléfono</span>
+            <input id="userContact" type="text" placeholder="Ej: nacho@mail.com o +54 9..." required>
+          </label>
+
+          <label class="field">
+            <span>Horarios (opcional)</span>
+            <input id="userHours" type="text" placeholder="Ej: Lun a Vie 9 a 18">
+          </label>
+
+          <div class="formGrid">
+            <label class="field">
+              <span>Foto (subir desde tu dispositivo)</span>
+              <input id="userPhotoFile" type="file" accept="image/*">
+              <small class="muted">Se optimiza al guardar.</small>
+            </label>
+
+            <label class="field">
+              <span>Foto (URL opcional)</span>
+              <input id="userPhoto" type="url" placeholder="Pegá una URL de imagen (opcional)">
+              <small class="muted">Si estás conectado con Google, podés usar la foto de Google (botón “Usar datos de Google”).</small>
+            </label>
+          </div>
+
+          <button class="btn btnGhost" type="button" id="clearUserPhotoBtn" style="width:100%;">Quitar foto</button>
+
+          <div class="muted" style="margin-top:6px;"><strong>Datos por defecto al publicar</strong></div>
+
+          <div class="formGrid">
+            <label class="field">
+              <span>Departamento (opcional)</span>
+              <select id="userDept">
+                <option value="">—</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Localidad (opcional)</span>
+              <input id="userLocality" type="text" placeholder="Ej: Dorrego">
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Zona / Dirección (opcional)</span>
+            <input id="userZone" type="text" placeholder="Ej: Cerca del centro, barrio, referencia...">
+            <small class="muted">Se usa para prellenar el formulario de “Publicar”.</small>
+          </label>
+
+          <div class="modalActions">
+            <button class="btn btnGhost" type="button" id="logoutBtn">Cerrar sesión</button>
+            <button class="btn btnPrimary" type="submit">Guardar</button>
+          </div>
+
+          <div class="msg" id="loginMsg" role="status" aria-live="polite"></div>
+
+          <div class="muted" style="margin-top:12px;"><strong>Opciones</strong></div>
+          <div class="adminTabs" style="gap:10px; margin-top:10px; flex-wrap:wrap;">
+            <button class="btn btnGhost" type="button" id="clearHistoryBtn">🧹 Borrar historial</button>
+            <button class="btn btnGhost" type="button" id="clearFavoritesBtn">🗑️ Vaciar favoritos</button>
+            <button class="btn btnGhost" type="button" id="clearDraftBtn">🧾 Borrar borrador</button>
+          </div>
+
+          <div class="msg" id="accountToolsMsg" role="status" aria-live="polite"></div>
+
+          <div class="muted" style="margin-top:18px;"><strong>Historial</strong> <span class="muted" id="histSyncBadge" hidden>· sincronizado</span></div>
+          <div class="historyList" id="accountHistoryList"></div>
+          <div class="emptyState" id="accountHistoryEmpty" hidden>No tenés historial todavía.</div>
+        </form>
+      </section>
+    </div>
+
+        <!-- VIEW: ADMIN -->
+    <div id="view-admin" class="view">
+      <div class="viewHead">
+        <h2>Panel admin</h2>
+        <a class="link backLink" href="#/">Volver</a>
+      </div>
+
+      <section class="formCard" id="adminGate">
+        <div class="emptyTitle">Acceso restringido</div>
+        <p class="muted">
+          Este panel es solo para administradores. Iniciá sesión con Google y habilitá tu email/UID como admin.
+        </p>
+
+        <div class="authRow">
+          <div>
+            <div class="authTitle">Tu usuario</div>
+            <div class="muted">UID: <span id="adminUidLabel">-</span></div>
+            <div class="muted">Email: <span id="adminEmailLabel">-</span></div>
+          </div>
+          <div class="authBtns">
+            <button class="btn btnGhost" id="adminCopyUidBtn" type="button">Copiar UID</button>
+            <button class="btn btnGhost" id="adminCopyEmailBtn" type="button">Copiar email</button>
+          </div>
+        </div>
+
+        <div class="modalActions">
+          <button class="btn btnPrimary" id="adminEnrollBtn" type="button">Habilitar admin en este dispositivo</button>
+          <a class="btn btnGhost" href="#/cuenta" id="adminGoAccountBtn">Ir a Mi cuenta</a>
+        </div>
+
+        <div class="msg" id="adminGateMsg" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="formCard" id="adminPanel" hidden>
+        <div class="adminTabs">
+          <button class="btn btnGhost adminTabBtn" id="adminTabListings" type="button">📦 Publicaciones</button>
+          <button class="btn btnGhost adminTabBtn" id="adminTabReports" type="button">🚩 Reportes</button>
+          <div style="flex:1"></div>
+          <button class="btn btnGhost" id="adminRefreshBtn" type="button">↻ Refrescar</button>
+        </div>
+
+        <div id="adminListingsPane">
+          <div class="formGrid">
+            <label class="field">
+              <span>Buscar</span>
+              <input id="adminSearch" type="text" placeholder="Título, ID, categoría...">
+            </label>
+            <label class="field">
+              <span>Moderación</span>
+              <select id="adminModeration">
+                <option value="all">Todas</option>
+                <option value="published">Publicadas</option>
+                <option value="pending">Pendientes</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid" id="adminListingsGrid"></div>
+          <div class="emptyState" id="adminListingsEmpty" hidden>
+            No hay publicaciones para mostrar.
+          </div>
+        </div>
+
+        <div id="adminReportsPane" hidden>
+          <div class="muted" style="margin-bottom:10px;">
+            Reportes recibidos (Firestore). Si no aparecen, revisá reglas de <strong>/reports</strong>.
+          </div>
+          <div class="adminList" id="adminReportsList"></div>
+          <div class="emptyState" id="adminReportsEmpty" hidden>
+            No hay reportes.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW: SEGURIDAD -->
+    <div id="view-seguridad" class="view">
+      <div class="viewHead">
+        <h2>Consejos de seguridad</h2>
+        <a class="link backLink" href="#/">Volver</a>
+      </div>
+
+      <section class="formCard">
+        <ul class="list">
+          <li>No hagas pagos por adelantado si no verificaste a la otra persona.</li>
+          <li>Si podés, coordiná entregas en lugares públicos y seguros.</li>
+          <li>Desconfiá de precios demasiado bajos o urgencias raras (“transferí ya”).</li>
+          <li>Revisá el producto y la condición antes de cerrar la compra.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- VIEW: TÉRMINOS -->
+    <div id="view-terminos" class="view">
+      <div class="viewHead">
+        <h2>Términos y condiciones</h2>
+        <a class="link backLink" href="#/">Volver</a>
+      </div>
+
+      <section class="formCard">
+        <p class="muted">
+          Texto demo (completalo con asesoramiento si vas a lanzar público). Esto es un placeholder.
+        </p>
+        <ul class="list">
+          <li>El sitio conecta compradores y vendedores. Cada operación es responsabilidad de las partes.</li>
+          <li>No publiques contenido ilegal, fraudulento o engañoso.</li>
+          <li>Podemos retirar publicaciones que incumplan reglas o generen riesgo.</li>
+        </ul>
+      </section>
+    </div>
+
+<!-- VIEW: PRIVACIDAD -->
+<div id="view-privacidad" class="view">
+  <div class="viewHead">
+    <h2>Política de privacidad</h2>
+    <a class="link backLink" href="#/">Volver</a>
+  </div>
+
+  <section class="formCard">
+    <p class="muted">
+      Texto demo (completalo antes de lanzar público). La idea: explicar qué datos guardamos y para qué.
+    </p>
+    <ul class="list">
+      <li>Datos de cuenta (nombre/teléfono/horarios) se guardan en tu navegador (localStorage) para mostrar “Contactar vendedor”.</li>
+      <li>No publicamos tu número en pantalla: el contacto se hace por link de WhatsApp.</li>
+      <li>Podés borrar tus datos limpiando el almacenamiento del sitio en tu navegador.</li>
+    </ul>
+  </section>
+</div>
+
+<!-- VIEW: CONTACTO -->
+<div id="view-contacto" class="view">
+  <div class="viewHead">
+    <h2>Contacto</h2>
+    <a class="link backLink" href="#/">Volver</a>
+  </div>
+
+  <section class="formCard">
+    <p class="muted">
+      ¿Querés reportar un problema o sugerir mejoras? Dejá tus datos de contacto acá (placeholder).
+    </p>
+    <ul class="list">
+      <li>Email: <span class="muted">agregalo acá</span></li>
+      <li>Redes: <span class="muted">Instagram / Facebook</span></li>
+    </ul>
+  </section>
+</div>
+
+  </main>
+
+  <!-- MENÚ BOTTOM SHEET -->
+  <div class="sheetBackdrop" id="sheetBackdrop" hidden></div>
+  <aside class="sheet" id="sheet" aria-hidden="true">
+    <div class="sheetHandle" aria-hidden="true"></div>
+    <div class="sheetHead">
+      <div>
+        <div class="sheetTitle">Menú</div>
+        <div class="sheetSub" id="sheetSub">Accesos rápidos</div>
+      </div>
+      <button class="iconBtn" id="sheetClose" aria-label="Cerrar" type="button">✕</button>
+    </div>
+
+    <nav class="sheetNav" id="sheetNav">
+      <a href="#/publicar" class="sheetItem">📌 Publicá gratis</a>
+      <a href="#/cuenta" class="sheetItem">👤 Registrate / Ingresar</a>
+      <button class="sheetItem sheetItemBtn" id="installAppBtn" type="button" hidden>📲 Instalar app</button>
+      <a href="#/favoritos" class="sheetItem">⭐ Favoritos</a>
+      <a href="#/notificaciones" class="sheetItem sheetItemFlex" id="notifNavLink"><span>🔔 Notificaciones</span><span class="notifBadge" id="notifBadge" hidden>0</span></a>
+      <a href="#/mis-publicaciones" class="sheetItem">🧾 Mis publicaciones</a>
+      <a href="#/admin" class="sheetItem" id="adminNavLink" hidden>🛠️ Panel admin</a>
+      <a href="#/seguridad" class="sheetItem">🧠 Consejos de seguridad</a>
+      <a href="#/terminos" class="sheetItem">📄 Términos y condiciones</a>
+    </nav>
+  </aside>
+
+  <!-- MODAL SIMPLE DE FILTROS -->
+  <div class="modalBackdrop" id="modalBackdrop" hidden></div>
+
+  <div class="modal" id="filterModal" aria-hidden="true" hidden>
+    <div class="modalHead">
+      <h3>Filtros</h3>
+      <button id="modalClose" class="iconBtn modalClose" type="button" aria-label="Cerrar">✕</button>
+    </div>
+
+    <div class="modalBody">
+      <label class="field">
+        <span>Precio mínimo</span>
+        <input type="text" id="minPrice" placeholder="0" inputmode="numeric">
+      </label>
+
+      <label class="field">
+        <span>Precio máximo</span>
+        <input type="text" id="maxPrice" placeholder="Ej: 500000" inputmode="numeric">
+      </label>
+
+      <label class="field">
+        <span>Categoría</span>
+        <select id="filterCategory">
+          <option value="Todas">Todas</option>
+        </select>
+      </label>
+
+      
+      <label class="field" id="filterJobSideWrap" hidden>
+        <span>Empleo</span>
+        <select id="filterJobSide">
+          <option value="">Ofertas y candidatos</option>
+          <option value="employer">🏢 Ofrezco empleo</option>
+          <option value="seeker">👤 Busco empleo</option>
+        </select>
+      </label>
+
+      <label class="field" id="filterJobClassWrap" hidden>
+        <span>Clasificación</span>
+        <select id="filterJobClass">
+          <option value="">Todas</option>
+          <option value="albanil">Albañil / Construcción</option>
+          <option value="jardinero">Jardinero</option>
+          <option value="programador">Programador / Desarrollo</option>
+          <option value="disenador_grafico">Diseño gráfico</option>
+          <option value="community_manager">Community manager / Marketing</option>
+          <option value="administracion">Administración / Oficina</option>
+          <option value="ventas">Ventas / Atención al cliente</option>
+          <option value="repartidor">Repartidor / Delivery</option>
+          <option value="chofer">Chofer</option>
+          <option value="cocinero">Cocinero</option>
+          <option value="mozo">Mozo / Camarero</option>
+          <option value="limpieza">Limpieza</option>
+          <option value="cuidado_ninos">Cuidado de niños</option>
+          <option value="cuidado_adultos">Cuidado de adultos</option>
+          <option value="mecanico">Mecánico / Taller</option>
+          <option value="electricista">Electricista</option>
+          <option value="plomero">Plomero</option>
+          <option value="gasista">Gasista</option>
+          <option value="pintor">Pintor</option>
+          <option value="carpintero">Carpintero</option>
+          <option value="herrero">Herrero</option>
+          <option value="tecnico_reparaciones">Técnico / Reparaciones</option>
+          <option value="it_soporte">Soporte IT</option>
+          <option value="contabilidad">Contabilidad</option>
+          <option value="docencia">Docencia</option>
+          <option value="salud">Salud</option>
+          <option value="seguridad">Seguridad</option>
+          <option value="logistica">Logística / Depósito</option>
+          <option value="operario">Operario / Producción</option>
+          <option value="estetica">Estética / Peluquería</option>
+          <option value="otros">Otros</option>
+        </select>
+      </label>
+
+<label class="field">
+        <span>Condición</span>
+        <select id="filterCondition">
+          <option value="">Cualquiera</option>
+          <option value="nuevo">Nuevo</option>
+          <option value="usado">Usado</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Departamento</span>
+        <select id="filterDept">
+          <option value="">Cualquiera</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Localidad</span>
+        <input type="text" id="filterLocality" placeholder="Ej: Dorrego">
+      </label>
+
+      <label class="field">
+        <span>Orden</span>
+        <select id="orderSelect">
+          <option>Más recientes</option>
+          <option>Relevancia</option>
+          <option>Menor precio</option>
+          <option>Mayor precio</option>
+        </select>
+      </label>
+
+      <label class="field inline">
+        <input id="onlyWithPrice" type="checkbox">
+        <span>Solo con precio</span>
+      </label>
+
+      <label class="field inline">
+        <input id="onlyWithPhotos" type="checkbox">
+        <span>Solo con fotos</span>
+      </label>
+
+      <div class="modalActions">
+        <button class="btn btnGhost" id="clearFilters" type="button">Limpiar</button>
+        <button class="btn btnPrimary" id="applyFilters" type="button">Aplicar</button>
+      </div>
+    </div>
+  </div>
+
+<!-- MODAL: INICIO CON GOOGLE (opcional) -->
+<div class="modalBackdrop" id="authPromptBackdrop" hidden></div>
+<div class="modal" id="authPromptModal" aria-hidden="true" hidden>
+  <div class="modalHead">
+    <h3>Entrá con Google</h3>
+    <button id="authPromptClose" class="iconBtn modalClose" type="button" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="modalBody">
+    <div class="muted">
+      Iniciá sesión para guardar tus datos y usarlos en cualquier dispositivo.
+      Si preferís, podés seguir como invitado.
+    </div>
+
+    <div class="modalActions">
+      <button class="btn btnGhost" id="authPromptGuest" type="button">Seguir como invitado</button>
+      <button class="btn btnPrimary" id="authPromptGoogle" type="button">Continuar con Google</button>
+    </div>
+
+    <label class="field inline">
+      <input id="authPromptDontShow" type="checkbox">
+      <span>No mostrar de nuevo</span>
+    </label>
+  </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+
+
+  <script src="app.fixed.js"></script>
+
+<script>
+  // PWA (Netlify): registro SW + instalación + diagnóstico
+  (function(){
+    const PWA_VER = '2026-02-09-3';
+
+    async function registerSW(){
+      if (!('serviceWorker' in navigator)) return null;
+      try{
+        const reg = await navigator.serviceWorker.register('/sw.js?v=' + PWA_VER, {
+          updateViaCache: 'none',
+          scope: '/'
+        });
+        // Pedir update por si el navegador tenía una versión vieja cacheada
+        try { await reg.update(); } catch(_) {}
+        return reg;
+      }catch(e){
+        return null;
+      }
+    }
+
+    function byId(id){ return document.getElementById(id); }
+
+    function initUI(){
+      const elStatus = byId('pwaStatusText');
+      const elInstall = byId('pwaInstallBtn');
+      const elDiagBtn = byId('pwaDiagBtn');
+      const elDiag = byId('pwaDiag');
+      if(!elStatus) return;
+
+      const state = { deferred: null };
+
+      function setStatus(t){ elStatus.textContent = t; }
+      function showInstall(){ if(elInstall) elInstall.hidden = false; }
+      function hideInstall(){ if(elInstall) elInstall.hidden = true; }
+
+      // Capturar el evento que habilita instalación
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        state.deferred = e;
+        showInstall();
+        setStatus('✅ Listo para instalar en este dispositivo.');
+      });
+
+      window.addEventListener('appinstalled', () => {
+        state.deferred = null;
+        hideInstall();
+        setStatus('✅ Instalada. Buscala en tu pantalla principal / cajón de apps.');
+        if(elDiag) elDiag.hidden = true;
+      });
+
+      if(elInstall){
+        elInstall.addEventListener('click', async () => {
+          if(!state.deferred) {
+            setStatus('Aún no aparece instalable para Chrome. Tocá “Diagnóstico”.');
+            return;
+          }
+          state.deferred.prompt();
+          try{
+            const choice = await state.deferred.userChoice;
+            if(choice && choice.outcome === 'accepted') setStatus('Instalando…');
+            else setStatus('Ok, seguís usando la web normal 🙂');
+          }catch(_){
+            setStatus('Ok, seguís usando la web normal 🙂');
+          }
+          state.deferred = null;
+          hideInstall();
+        });
+      }
+
+      async function pwaChecks(){
+        const rows = [];
+        rows.push(['HTTPS / contexto seguro', window.isSecureContext ? 'OK' : 'FAIL (necesita https)']);
+        rows.push(['Display mode', window.matchMedia('(display-mode: standalone)').matches ? 'standalone' : 'browser']);
+
+        // Manifest
+        try{
+          const m = await fetch('/manifest.json', { cache: 'no-store' });
+          rows.push(['manifest.json', m.ok ? 'OK' : ('FAIL ' + m.status)]);
+        }catch(e){
+          rows.push(['manifest.json', 'FAIL (no se pudo cargar)']);
+        }
+
+        // Service worker
+        if('serviceWorker' in navigator){
+          try{
+            const reg = await navigator.serviceWorker.getRegistration('/');
+            if(reg && reg.active) rows.push(['service worker', 'OK (activo)']);
+            else if(reg) rows.push(['service worker', 'Registrado pero no activo aún']);
+            else rows.push(['service worker', 'FAIL (no registrado)']);
+          }catch(e){
+            rows.push(['service worker', 'FAIL (error leyendo registro)']);
+          }
+        }else{
+          rows.push(['service worker', 'FAIL (navegador sin soporte)']);
+        }
+
+        return rows;
+      }
+
+      async function renderDiag(){
+        const rows = await pwaChecks();
+        const html = rows.map(([k,v]) => '<div><strong>' + k + ':</strong> ' + v + '</div>').join('');
+        const extra = `<div style="margin-top:10px; opacity:.95;">
+          <strong>Tips:</strong>
+          <ul style="margin:6px 0 0 18px; padding:0;">
+            <li>Abrí en <strong>Chrome normal</strong> (no incógnito, no navegador interno de Instagram/WhatsApp).</li>
+            <li>En Chrome: Ajustes → Configuración del sitio → <em>comprasenmendoza.netlify.app</em> → <strong>Borrar y restablecer</strong>.</li>
+            <li>Refrescá 1 vez y volvé a “Mi cuenta”.</li>
+          </ul>
+        </div>`;
+        if(elDiag){
+          elDiag.innerHTML = html + extra;
+          elDiag.hidden = false;
+        }
+
+        // Estado resumido
+        const map = Object.fromEntries(rows.map(r => [r[0], r[1]]));
+        if(!window.isSecureContext) setStatus('❌ No es HTTPS (sin eso no se puede instalar).');
+        else if(map['manifest.json'] && String(map['manifest.json']).startsWith('FAIL')) setStatus('❌ Chrome no está leyendo manifest.json (probable caché o deploy).');
+        else if(map['service worker'] && String(map['service worker']).startsWith('FAIL')) setStatus('❌ Service worker no activo todavía (probable caché).');
+        else if(!state.deferred) setStatus('Todo OK técnicamente. Chrome a veces tarda: navegá un poco y volvé acá.');
+      }
+
+      if(elDiagBtn){
+        elDiagBtn.addEventListener('click', async () => {
+          if(elDiag && !elDiag.hidden){ elDiag.hidden = true; return; }
+          await renderDiag();
+        });
+      }
+
+      // Estado inicial
+      setStatus('Comprobando requisitos de instalación…');
+      // Chequeo rápido inicial (sin abrir diagnóstico)
+      pwaChecks().then((rows) => {
+        const map = Object.fromEntries(rows.map(r => [r[0], r[1]]));
+        if(!window.isSecureContext) setStatus('❌ No es HTTPS (sin eso no se puede instalar).');
+        else if(map['manifest.json'] && String(map['manifest.json']).startsWith('FAIL')) setStatus('❌ No se detecta manifest.json (tocá “Diagnóstico”).');
+        else setStatus('Si Chrome lo permite, te va a aparecer “Instalar app” acá.');
+      }).catch(() => {
+        setStatus('Si Chrome lo permite, te va a aparecer “Instalar app” acá.');
+      });
+    }
+
+    window.addEventListener('load', async () => {
+      await registerSW();
+      initUI();
+    });
+  })();
+</script>
+
+</body>
+</html>
